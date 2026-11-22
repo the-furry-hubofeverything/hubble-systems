@@ -9,7 +9,7 @@
       (pkgs.fetchurl {
         name = "frame.patch";
         url = "https://patch-diff.githubusercontent.com/raw/Supreeeme/xrizer/pull/464.patch";
-        hash = "sha256-Szq+iRoZE3F5mXoAHclVBfpPqR1vzwz5qpjR9goO4oo=";
+        hash = "sha256-xUkqelXlSOT4J1J74jKa7qTJ3s4qYyAlvYPpzFokU5Y=";
       })
     ];
   };
