@@ -94,11 +94,11 @@ in {
   };
 
   environment.systemPackages = [
-    (pkgs.wayvr.overrideAttrs (p: {
-      postPatch = p.postPatch + ''                             
-          sed -i 's/Exec=wayvr/Exec=env OXR_FORCE_SUPER_SAMPLING=8 wayvr/' wayvr/wayvr.desktop
-      '';          
-    }))
+    (pkgs.writeScriptBin "hublab-vr-setup" ''
+        #! ${pkgs.runtimeShell}
+        env OXR_FORCE_SUPER_SAMPLING=8 wayvr
+    '')
+    pkgs.unstable.wayvr
     pkgs.cage
     pkgs.oscavmgr
   ];
