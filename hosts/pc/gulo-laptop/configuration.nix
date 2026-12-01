@@ -104,6 +104,12 @@
   boot.kernelModules = [];
 
   boot.kernelParams = [
+    # nvme nvme1: Does your device have a faulty power saving mode enabled?
+    # nvme nvme1: Try "nvme_core.default_ps_max_latency_us=0 pcie_aspm=off pcie_port_pm=off" and report a bug
+    "nvme_core.default_ps_max_latency_us=0"
+    "pcie_aspm=off"
+    "pcie_port_pm=off"
+
     "cpuidle.off=1"
   ];
 
