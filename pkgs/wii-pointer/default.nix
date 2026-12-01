@@ -13,7 +13,7 @@
 
       src = fetchurl {
         name = "linux-cursors.7z";
-        url = "https://files.primm.gay/extras/cursors/Wii/Linux%20Cursors.7z";
+        url = "https://web.archive.org/web/20261023191547/https://files.primm.gay/extras/cursors/Wii/Linux%20Cursors.7z";
         hash = "sha256-M8cerLpAlkKvCqNZU5w4UtIP3nxjeHopa4wNmlxnG5k=";
       };
 
