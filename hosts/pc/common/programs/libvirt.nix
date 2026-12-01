@@ -27,12 +27,7 @@
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="module", KERNEL=="br_netfilter", RUN+="${pkgs.systemd}/lib/systemd/systemd-sysctl --prefix=net/bridge"
   '';
-  boot.kernel.sysctl = {
-    "net.bridge.bridge-nf-call-ip6tables" = 0;
-    "net.bridge.bridge-nf-call-iptables" = 0;
-    "net.bridge.bridge-nf-call-arptables" = 0;
-  };
-
+  
   # User accounts
   users.users.hubble = {
     extraGroups = ["libvirtd"];

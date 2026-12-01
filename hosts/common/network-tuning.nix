@@ -19,11 +19,12 @@ _: {
     "net.core.rmem_default" = 4194304;
     "net.core.wmem_default" = 4194304;
 
-    # worst case - 220 ms, 300mbps = 8.25 mb = 8250000
-    # best case - 0.8 ms, 1 gbps = 0.01 mb = 100000
-    # average - 250mb per hour, 15ms, 55kbps = 1040
-    "net.ipv4.tcp_rmem" = "1024 131072 8650752";
-    "net.ipv4.tcp_wmem" = "1024 131072 8650752";
+    # max - 220 ms, 300mbps = 8.25 mb = 8250000
+    # default - 0.8 ms, 1 gbps = 0.01 mb = 100000
+    # min - 250mb per hour, 15ms, 55kbps = 1040
+    # Cannot be set below 4096
+    "net.ipv4.tcp_rmem" = "4096 131072 16777216";
+    "net.ipv4.tcp_wmem" = "4096 131072 16777216";
 
     # Under certain, BBR may retry more packets because
     # it doesn't consider packet loss as congestion. However,

@@ -11,12 +11,6 @@
     # Hide kptrs even for processes with CAP_SYSLOG
     "kernel.kptr_restrict" = lib.mkOverride 500 2;
 
-    # Disable bpf() JIT (to eliminate spray attacks)
-    "net.core.bpf_jit_enable" = lib.mkDefault false;
-
-    # Disable ftrace debugging
-    "kernel.ftrace_enabled" = lib.mkDefault false;
-
     # Enable strict reverse path filtering (that is, do not attempt to route
     # packets that "obviously" do not belong to the iface's network; dropped
     # packets are logged as martians).
@@ -51,6 +45,12 @@
 
     # Enable page allocator randomization
     "page_alloc.shuffle=1"
+
+    # Disable bpf() JIT (to eliminate spray attacks)
+    "net.core.bpf_jit_enable=0"
+
+    # Disable ftrace debugging
+    "kernel.ftrace_enabled=0"
   ];
 
   boot.blacklistedKernelModules = [
