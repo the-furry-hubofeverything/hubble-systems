@@ -64,7 +64,7 @@ in {
     };
 
     extraCompatPackages = with pkgs; [
-      proton-ge-rtsp-bin
+      inputs.nixpkgs-xr.packages.${pkgs.stdenv.hostPlatform.system}.proton-ge-rtsp-bin
     ];
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
