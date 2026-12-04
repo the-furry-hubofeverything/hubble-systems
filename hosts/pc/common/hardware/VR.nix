@@ -19,14 +19,14 @@ in {
     # Don't use NVENC - not well supported
     package = (
       let
-        version = "4d782f737053ea32d54524cf817c2a483565ddbb";
+        version = "04837ba215b90fae63fa49d4166f54cd364e536b";
       in
         (pkgs.wivrn.overrideAttrs  (f: p: {
           inherit version;
           src = pkgs.applyPatches {
             src = p.src.overrideAttrs {
               rev = version;
-              hash = "sha256-kTkdgpGVyamAspssfersLsPEWyb6IUis4hXfBDsqX/o=";
+              hash = "sha256-NzQIF1m3eDLmTS1A726HKP5s7oxM6dXhh7wNd9fitec=";
             };
             patches = [
               ./caszuu-supersampling-support.patch
