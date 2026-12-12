@@ -123,27 +123,35 @@
     [
       noto-fonts
       noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
       noto-fonts-color-emoji
       liberation_ttf
       unifont
       winePackages.fonts
+      dejavu_fonts
+      freefont_ttf
+      gyre-fonts # TrueType substitutes for standard PostScript fonts
 
       quicksand
       ubuntu-classic
       comic-neue
       koulen
       inter
+      eurofurence
+      cascadia-code
 
       font-awesome
       nerd-fonts._0xproto
     ];
 
 
-  # For compatibility with flatpak etc.
-  fonts.fontDir.enable = true;
   fonts.fontconfig = {
     enable = true;
-    defaultFonts.sansSerif = ["Inter"];
+    useEmbeddedBitmaps = true;
+    defaultFonts = {
+      sansSerif = ["Inter"];
+      emoji = ["Noto Color Emoji"];
+    };
   };
   # lid switch handling
   services.logind.settings.Login = {
