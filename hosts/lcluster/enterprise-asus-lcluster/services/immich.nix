@@ -7,7 +7,7 @@
   assertions = [
     {
       assertion = config.services.nginx.enable && config.services.nginx.virtualHosts ? "${lib.head (lib.splitString "-" config.networking.hostName)}.nebula.gulo.dev";
-      message = "grocy: grocy depends on acme-nginx-rp.nix";
+      message = "immich: immich depends on acme-nginx-rp.nix";
     }
   ];
 
