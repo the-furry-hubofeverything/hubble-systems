@@ -29,7 +29,7 @@
 
     settings = {
       # Enable flakes
-      experimental-features = "nix-command flakes";
+      experimental-features = ["nix-command" "flakes"];
       # Deduplicate and optimize nix store
       auto-optimise-store = true;
       # let builders use substitutes

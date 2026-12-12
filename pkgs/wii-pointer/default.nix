@@ -13,8 +13,8 @@
 
       src = fetchurl {
         name = "linux-cursors.7z";
-        url = "https://web.archive.org/web/20261023191547/https://files.primm.gay/extras/cursors/Wii/Linux%20Cursors.7z";
-        hash = "sha256-M8cerLpAlkKvCqNZU5w4UtIP3nxjeHopa4wNmlxnG5k=";
+        url = "https://web.archive.org/web/20261205034355/https://files.primm.gay/extras/cursors/Wii/Linux%20Cursors%20Scalabler.7z";
+        hash = "sha256-3ptLkwi8E4oh9m0WSRkdMvkOySZ6yuuKMtJO4WcXv9Y=";
       };
 
       unpackPhase = ''
@@ -23,7 +23,7 @@
 
       installPhase = ''
         install -dm 755 $out/share/icons
-        cp -dr --no-preserve='ownership' 'Linux Cursor/Wii-Pointer-P${toString player}' $out/share/icons/
+        cp -dr --no-preserve='ownership' 'Wii-Pointer-P${toString player}' $out/share/icons/
       '';
 
       meta = {

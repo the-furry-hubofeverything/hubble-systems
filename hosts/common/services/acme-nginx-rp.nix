@@ -37,7 +37,7 @@
         PORKBUN_API_KEY_FILE=${config.sops.secrets.porkbun-api-key.path}
         PORKBUN_SECRET_API_KEY_FILE=${config.sops.secrets.porkbun-api-sKey.path}
       ''}";
-      dnsPropagationCheck = true;
+      dnsAuthoritativePropagationCheck = true;
     };
 
     certs."gulo.dev" = {

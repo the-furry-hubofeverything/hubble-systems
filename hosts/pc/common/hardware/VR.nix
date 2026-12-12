@@ -7,9 +7,9 @@
     name = "xrizer-patched";
     patches = [
       (pkgs.fetchurl {
-        name = "frame.patch";
-        url = "https://patch-diff.githubusercontent.com/raw/Supreeeme/xrizer/pull/464.patch";
-        hash = "sha256-xUkqelXlSOT4J1J74jKa7qTJ3s4qYyAlvYPpzFokU5Y=";
+        name = "frame.diff";
+        url = "https://patch-diff.githubusercontent.com/raw/Supreeeme/xrizer/pull/464.diff";
+        hash = "sha256-cCfM9MjABYBLnwZoxXytHLyeRX48lYDlfKx+iMNfQkQ=";
       })
     ];
   };

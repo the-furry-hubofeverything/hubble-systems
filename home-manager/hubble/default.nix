@@ -75,14 +75,13 @@
 
         (inkscape-with-extensions.override {
           inkscapeExtensions = [
-            inkscape-extensions.inkcut
             (inkscape-extensions.silhouette.overrideAttrs
               (f: p: {
                 src = pkgs.fetchFromGitHub {
                   owner = "kvasdopil";
                   repo = "inkscape-silhouette";
-                  rev = "d84382a55dc907339659202965b37278a416578c";
-                  hash = "sha256-687wqPQjKTPc5ck6GU0r93+1hVCYBFY70zkzXnwEfzM=";
+                  rev = "cb995cc648ea7ac7f671cc1a7f6adcf3b16fb620";
+                  hash = "sha256-pjONg2oFEUkO6u9Wvtenn/K/tEd31JEFM8j0WxRwEuU=";
                 };
                 patches = [
                   ./interpreter.diff
@@ -136,6 +135,7 @@
       ];
 
     pointerCursor = {
+      enable = true;
       name = "Wii-Pointer";
       package = pkgs.wii-pointer;
       gtk.enable = true;

@@ -61,7 +61,7 @@
 
   # Logitech Wireless peripheral udev support (including unify)
   hardware.logitech.wireless.enable = true;
-  hardware.logitech.wireless.enableGraphical = true;
+  programs.solaar.enable = true;
 
   # OpenGL for desktop and other applications
   hardware.graphics = {
@@ -87,9 +87,9 @@
       // {
         name = "fhs-run";
 
-        targetpkgs = pkgs: (with pkgs; [
-          # add additional packages here
-        ]);
+        # targetpkgs = pkgs: (with pkgs; [
+        #   # add additional packages here
+        # ]);
 
         environment = {
           QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins/platforms";
@@ -105,9 +105,9 @@
       // {
         name = "fhs";
 
-        targetpkgs = pkgs: (with pkgs; [
-          # add additional packages here
-        ]);
+        # targetpkgs = pkgs: (with pkgs; [
+        #   # add additional packages here
+        # ]);
 
         environment = {
           QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins/platforms";

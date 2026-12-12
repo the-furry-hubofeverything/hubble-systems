@@ -7,7 +7,10 @@
     polkit-1.u2fAuth = true;
     gnomeKeyring.u2fAuth = true;
   };
-  security.unprivilegedUsernsClone = true; # Disable user namespace mitigation, which breaks flatpak and isn't necessary
+  # Disabling user-namespace is possible by setting boot.kernel.sysctl."user.max_user_namespaces" to zero, 
+  # but not generally advised, as browsers, like firefox and chrome, and many other user tools use namespaces for sandboxing.
+  # security.unprivilegedUsernsClone = true;
+  
   # rtkit is optional but recommended for pipewire
   security.rtkit.enable = true;
   security.polkit.enable = true;

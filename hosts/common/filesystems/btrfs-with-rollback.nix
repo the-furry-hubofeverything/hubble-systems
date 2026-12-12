@@ -7,12 +7,23 @@
   # With setup from https://mt-caret.github.io/blog/posts/2020-06-29-optin-state.html
   boot.initrd.systemd.services."btrfs-rollback" = {
     enable = config.fileSystems."/".fsType == "btrfs";
+    description = "Rollback BTRFS root subvolume to a pristine state";
+    wantedBy = [
+      "initrd.target"
+    ];
+    after = [
+      "initrd-root-device.target"
+    ];
+    before = [
+      "sysroot.mount"
+    ];
+    serviceConfig.Type = "oneshot";
     script = ''
       mkdir -p /mnt
 
       # We first mount the btrfs root to /mnt
       # so we can manipulate btrfs subvolumes.
-      mount -o subvol=/ ${config.fileSystems."/".device} /mnt
+      mount -t btrfs -o subvol=/ ${config.fileSystems."/".device} /mnt
 
       # While we're tempted to just delete /root and create
       # a new snapshot from /root-blank, /root is already
