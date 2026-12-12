@@ -117,7 +117,9 @@ in {
       AllowUsers !*
   '';
 
-  # TODO Setup HA sevices
+  # Allow local admin access after failed boot
+  systemd.enableEmergencyMode = true;
+  boot.initrd.systemd.emergencyAccess = true;
 
   system.stateVersion = lib.mkDefault "23.05";
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

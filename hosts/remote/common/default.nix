@@ -19,6 +19,12 @@
 
   boot.loader.systemd-boot.configurationLimit = 3;
 
+  # Since we can't manually respond to a panic, just reboot.
+  boot.kernelParams = ["panic=1" "boot.panic_on_fail"];
+
+  # Don't allow emergency mode, because we don't have a console.
+  systemd.enableEmergencyMode = false;
+
   # Select internationalisation properties.
   i18n.defaultLocale = "en_CA.UTF-8";
 
