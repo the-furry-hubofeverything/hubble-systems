@@ -26,6 +26,7 @@ in {
     ./security.nix
     ./wayland.nix
     ./audio.nix
+    ./boot-screen.nix
 
     # ./desktop-environments/gnome.nix
     ./desktop-environments/niri.nix

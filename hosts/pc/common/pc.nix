@@ -3,7 +3,6 @@
   config,
   ...
 }: {
-  boot.plymouth.enable = true;
   services.flatpak.enable = true;
   xdg.portal.enable = true;
 
@@ -136,8 +135,9 @@
       inter
 
       font-awesome
-    ]
-    ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+      nerd-fonts._0xproto
+    ];
+
 
   # For compatibility with flatpak etc.
   fonts.fontDir.enable = true;

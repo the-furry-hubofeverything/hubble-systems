@@ -35,6 +35,11 @@
       url = "github:epireyn/niri-flake";
     };
 
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine?rev=b35dd1b4ecfb2b2939098bb08e14168b333fc997";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # command-not-found for Flake-based, non-channel backed NixOS systems
     flake-programs-sqlite = {
       url = "github:wamserma/flake-programs-sqlite";
