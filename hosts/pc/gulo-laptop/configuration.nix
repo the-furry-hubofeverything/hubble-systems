@@ -75,7 +75,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot/efi";
-  boot.initrd.systemd.enable = true;
 
   # Setup keyfile
   boot.initrd.secrets = {
@@ -99,7 +98,7 @@
   # - Unstable 6.6 with open R560 FAIL, black screen
 
   # Kernel selection and modules
-  boot.kernelPackages = pkgs.linuxPackages_cachyos;
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-bore;
   boot.extraModulePackages = with config.boot.kernelPackages; [(x86_energy_perf_policy.override {stdenv = pkgs.stdenv;})];
   boot.kernelModules = [];
 
@@ -117,8 +116,7 @@
   hardware.nvidia = {
     videoAcceleration = true;
     modesetting.enable = true;
-    nvidiaSettings = false;
-    package = pkgs.nvidia_cachyos;
+    package = pkgs.nvidia_cachyos-bore;
     powerManagement = {
       enable = true;
       finegrained = true;
