@@ -19,6 +19,9 @@
       "CPU_CORES" = "4";
     };
     mediaLocation = "/tank/large/immich";
+    database = {
+      enable = true;
+    };
   };
 
   services.postgresql.package = pkgs.postgresql_18;
