@@ -105,11 +105,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    omenctl = {
-      url = "github:yunusemreyl/omen-space";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     nix-citizen = {
       url = "github:LovingMelody/nix-citizen";
       inputs.nix-gaming.follows = "nix-gaming";
