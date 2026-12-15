@@ -156,12 +156,17 @@
   '';
 
   xdg.desktopEntries = {
-    "E:D Market Connector" = {
+    "io.edcd.EDMarketConnector" = {
       name = "E:D Market Connector";
+      comment = "Utilise Elite Dangerous Journal and CAPI data";
+      icon = "io.edcd.EDMarketConnector";
       genericName = "edmarketconnector";
+      settings = {
+        Keywords = "Elite;Dangerous;EDDN;EDSM;Inara;Spansh;";
+      };
       exec = "env EDMC_SPANSH_ROUTER_XCLIP=${pkgs.wl-clipboard}/bin/wl-copy edmarketconnector";
       terminal = false;
-      categories = ["Game" "Utility"];
+      categories = ["Game"];
     };
 
     "wl-mirror" = {
@@ -174,6 +179,15 @@
       type = "Application";
       icon = "utilities-terminal";
       exec = "bash -c \"wl-mirror \\\\$(niri msg outputs | grep '^Output' | cut -d'(' -f 2 | cut -d')' -f 1 | fuzzel --dmenu --prompt 'src? ')\"";
+    };
+
+    "vintagestory" = {
+      name = "Vintage Story";
+      comment = "Innovate and explore in a sandbox world";
+      exec = "gamemoderun nvidia-offload vintagestory";
+      icon = "vintagestory";
+      type = "Application";
+      categories = ["Game"];
     };
   };
 
