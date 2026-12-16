@@ -9,6 +9,7 @@
 
     ./hardware-configuration.nix
     ./programs/wireshark.nix
+    ./programs/nbfc.nix
     ../common/programs/obs.nix
     # ./programs/waydroid.nix
   ];
@@ -56,6 +57,7 @@
     apply_gpu_optimisations = "accept-responsibility";
     nv_powermizer_mode = 1;
   };
+  services.lact.enable = true;
 
   systemd.tmpfiles.rules = [
     # HIP workaround
