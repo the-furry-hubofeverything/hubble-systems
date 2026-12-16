@@ -53,8 +53,8 @@ in {
     script = ''
       # allow modification
       ${pkgs.mount}/bin/mount /usr/share/fonts -o remount,rw -t tmpfs
-      ${pkgs.mount}/bin/mount /usr/share/fonts -o remount,rw -t tmpfs
-      ${pkgs.mount}/bin/mount /usr/share/fonts -o remount,rw -t tmpfs
+      ${pkgs.mount}/bin/mount /usr/share/icons -o remount,rw -t tmpfs
+      ${pkgs.mount}/bin/mount /usr/share/themes -o remount,rw -t tmpfs
       
       # copy all files, skip existing (for updates)
       cp -rnL /run/current-system/sw/share/X11/fonts/. /usr/share/fonts
